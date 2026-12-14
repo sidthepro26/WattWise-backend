@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WattWise</title>
+<meta name="description" content="Predict your home's monthly electricity units and bill from the appliances you run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 4.8 13.6h6.4l-1 7.9 8.6-11.4h-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-ac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="9" rx="2.2"/><path d="M6 10.5h12"/><path d="M7.5 17v2.5M12 17v3.5M16.5 17v2.5"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6.5 12 3.5 14.4 3.6c2.2.1 1.9 3.4-2.4 6.6"/><path d="M13.6 12.9c3.7 1 5.8 3.4 4.5 5.4-1.2 1.8-4-.1-4.6-5.4"/><path d="M10.4 12.9c-2.7 2.8-5.8 3.3-6.8 1.2-.9-2 2.1-3.4 6.8-1.2"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="2.2"/><path d="M5.5 9.5h13"/><path d="M8.8 5.5v1.8M8.8 12.5v3"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 20.5h8"/></symbol>
+    <symbol id="i-comp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="12" rx="1.8"/><path d="M12 15.5v4M8.5 20.5h7"/></symbol>
+    <symbol id="i-washer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.2"/><circle cx="12" cy="13.5" r="4.6"/><path d="M7 6h2.5M15 6h2"/></symbol>
+    <symbol id="i-misc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.7l-5.6 3.1 1.3-6.2L3 9.3l6.3-.7z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="appbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="WattWise home">
+      <span class="brand-mark"><svg><use href="#i-bolt"/></svg></span>
+      <span class="brand-name">WattWise</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#estimate">Estimate</a>
+      <a href="#insights">Model vs physics</a>
+      <a href="#save">Ways to save</a>
+      <a href="#solar">Solar</a>
+      <a href="#model">Model card</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+      <svg class="theme-sun"><use href="#i-sun"/></svg>
+      <svg class="theme-moon"><use href="#i-moon"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Know your <span class="hl">units</span> before the bill arrives.</h1>
+        <p class="hero-sub">WattWise predicts your home's monthly electricity use from the appliances you run. A regression model trained on 45,345 household records makes the prediction, and a physics estimate checks it. One unit on your bill is one kilowatt-hour.</p>
+        <div class="hero-meta">
+          <span>Linear regression</span>
+          <span>R² <b>0.54</b></span>
+          <span>Typical error <b>±71 units</b></span>
+          <a href="#model">Read the model card</a>
+        </div>
+      </div>
+      <div class="presets" role="group" aria-label="Sample homes">
+        <div class="presets-label"><span>Start from a sample home</span><span>Then adjust below</span></div>
+        <div class="preset-grid" id="presets"></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="estimate" aria-label="Estimator">
+      <div class="panel" id="inputs-panel">
+        <div class="panel-head">
+          <h2>Your home</h2>
+          <p>Every change updates the estimate.</p>
+        </div>
+        <div id="app-rows"></div>
+        <div class="group-label" style="border-top:1px solid var(--line); margin-top:4px">Billing</div>
+        <div class="billing">
+          <div class="ctl">
+            <div class="ctl-head"><span id="month-label">Billing month</span><output id="month-out"></output></div>
+            <div class="seg months" id="month-seg" role="radiogroup" aria-labelledby="month-label"></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-head"><span id="tariff-label">Tariff</span><span class="hint">Your bill lists this as energy charges</span></div>
+            <div class="seg" id="tariff-mode" role="radiogroup" aria-labelledby="tariff-label">
+              <button type="button" role="radio" data-mode="flat" id="tariff-flat">Flat rate</button>
+              <button type="button" role="radio" data-mode="slabs" id="tariff-slabs">Slabs</button>
+            </div>
+          </div>
+          <div class="ctl" id="flat-ctl">
+            <div class="ctl-head"><label for="tariff-rate">Rate per unit</label><output id="tariff-rate-out" for="tariff-rate"></output></div>
+            <input type="range" id="tariff-rate" min="2" max="12" step="0.1">
+          </div>
+          <div id="slab-ctl" hidden>
+            <table class="slabs">
+              <thead><tr><th scope="col">Units up to</th><th scope="col">₹ per unit</th></tr></thead>
+              <tbody id="slab-body"></tbody>
+            </table>
+            <p class="hint" style="margin-top:8px">Example slabs. Replace them with the ones printed on your bill. Each slab is charged only on the units inside it.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel meter" id="meter" aria-label="Prediction">
+        <div class="meter-body">
+          <div class="meter-top">
+            <span class="eyebrow" id="meter-eyebrow">Predicted use</span>
+            <span class="pill" id="band-pill"></span>
+          </div>
+          <div>
+            <div class="big" aria-live="polite">
+              <span class="big-num" id="big-num">0</span>
+              <span class="big-unit">units / month</span>
+            </div>
+            <p class="range-line" id="range-line"></p>
+          </div>
+
+          <div class="scale" aria-hidden="true">
+            <div class="scale-track" id="scale-track">
+              <span class="z1" id="z1"></span><span class="z2" id="z2"></span><span class="z3" id="z3"></span>
+              <i class="scale-avg" id="scale-avg" data-tip="Average across the training records: 515 units"></i>
+              <i class="scale-marker" id="scale-marker"></i>
+            </div>
+            <div class="scale-labels" id="scale-labels"></div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Estimated bill</span><span class="stat-value" id="s-bill">₹0</span><span class="stat-note" id="s-bill-note"></span></div>
+            <div class="stat"><span class="stat-label">Per day</span><span class="stat-value" id="s-day">0</span><span class="stat-note">units</span></div>
+            <div class="stat"><span class="stat-label">Carbon emitted</span><span class="stat-value" id="s-co2">0 kg</span><span class="stat-note">CO₂ per month, Indian grid</span></div>
+            <div class="stat"><span class="stat-label">Vs. dataset average</span><span class="stat-value" id="s-avg">0%</span><span class="stat-note">515 units per month</span></div>
+          </div>
+
+          <div class="crosscheck">
+            <span class="cc-swatch" aria-hidden="true"></span>
+            <p class="cc-text" id="cc-text"></p>
+            <a class="link" href="#insights">Why</a>
+          </div>
+
+          <div>
+            <div class="bd-head"><h3>Where it goes</h3><span class="hint">Share of appliance load</span></div>
+            <div class="stack" id="stack" role="img" aria-label="Breakdown of predicted use by appliance"></div>
+            <ul class="bd-list" id="bd-list"></ul>
+            <p class="bd-note" id="bd-note"></p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <section class="section" id="insights" aria-labelledby="insights-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="insights-title">Model vs physics</h2>
+          <p>The same home, estimated two ways. The model learned from whole-house totals. Physics multiplies each device's typical power draw by the hours you entered.</p>
+        </div>
+      </div>
+      <div class="vs">
+        <div class="vs-copy">
+          <p>The two totals often land close together, while the split between appliances does not. The model never saw a single appliance's meter reading, only a home's total, so its weight for each appliance absorbs anything that happened to go along with high bills.</p>
+          <p class="callout" id="gap-callout"></p>
+          <p>This is why WattWise ranks savings by physics by default. The headline prediction still comes from the model, and you can switch the ranking to see what the model would suggest.</p>
+        </div>
+        <div>
+          <div class="totals">
+            <div class="total-tile"><span class="k"><i style="background:var(--c-model)"></i>Model total</span><span class="v" id="t-model">0</span></div>
+            <div class="total-tile"><span class="k"><i style="background:var(--c-phys)"></i>Physics total</span><span class="v" id="t-phys">0</span></div>
+          </div>
+          <div class="chart">
+            <div class="legend" aria-hidden="true">
+              <span><i style="background:var(--c-model)"></i>Model</span>
+              <span><i style="background:var(--c-phys)"></i>Physics</span>
+            </div>
+            <div class="cmp" id="cmp" role="img" aria-label="Units per month by appliance, model compared with physics"></div>
+            <div class="axis" aria-hidden="true"><span></span><div class="axis-ticks" id="cmp-axis"></div></div>
+            <p class="chart-foot">Units per month. Washing machine and everything else use the same estimate in both, so they are left out. The model total also includes its baseline offset.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="save" aria-labelledby="save-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="save-title">Ways to save</h2>
+          <p>Each suggestion is tested by changing your inputs and re-running both estimates. Apply one to see your new prediction, and undo it if you like.</p>
+        </div>
+        <div class="save-tools">
+          <span class="hint" id="rank-label">Rank by</span>
+          <div class="seg" id="rank-seg" role="radiogroup" aria-labelledby="rank-label">
+            <button type="button" role="radio" data-rank="phys" id="rank-phys">Physics</button>
+            <button type="button" role="radio" data-rank="model" id="rank-model">Model</button>
+          </div>
+        </div>
+      </div>
+      <div class="save-bar" id="save-bar">
+        <p id="save-summary"></p>
+        <button class="btn" type="button" id="apply-top"><svg><use href="#i-check"/></svg>Apply top three</button>
+      </div>
+      <div class="rec-grid" id="rec-grid"></div>
+      <div class="more"><button class="btn ghost" type="button" id="more-btn"></button></div>
+    </div>
+  </section>
+
+  <section class="section" id="solar" aria-labelledby="solar-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="solar-title">Rooftop solar</h2>
+          <p>How big a rooftop system would need to be to cover your predicted use, and what it would take off your bill.</p>
+        </div>
+      </div>
+      <div class="solar">
+        <div class="solar-card">
+          <div class="ctl">
+            <div class="ctl-head"><span id="cov-label">Cover this share of your use</span></div>
+            <div class="seg" id="cov-seg" role="radiogroup" aria-labelledby="cov-label">
+              <button type="button" role="radio" data-cov="0.5" id="cov-50">50%</button>
+              <button type="button" role="radio" data-cov="0.75" id="cov-75">75%</button>
+              <button type="button" role="radio" data-cov="1" id="cov-100">100%</button>
+            </div>
+          </div>
+          <p class="hint">Assumes about 4 units per kW of panels per day, typical for Indian rooftops, and about 10 m² of shade-free roof per kW. Check current subsidies and net-metering rules with your electricity utility before you buy.</p>
+        </div>
+        <div class="solar-figs">
+          <div class="fig accent"><span class="k">System size</span><span class="v" id="sol-kw">0<small>kW</small></span><span class="n" id="sol-gen"></span></div>
+          <div class="fig"><span class="k">Roof area</span><span class="v" id="sol-area">0<small>m²</small></span><span class="n">shade-free</span></div>
+          <div class="fig"><span class="k">Bill reduction</span><span class="v" id="sol-save">₹0</span><span class="n">per month at your tariff</span></div>
+          <div class="fig"><span class="k">Carbon avoided</span><span class="v" id="sol-co2">0<small>t</small></span><span class="n">CO₂ per year</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="model" aria-labelledby="model-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="model-title">Model card</h2>
+          <p>How the prediction is made, how well it works, and where it breaks.</p>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="k">R² on held-out data</span><div class="v">0.54</div><p class="n">Explains about half the variation</p></div>
+        <div class="metric"><span class="k">Mean absolute error</span><div class="v">71</div><p class="n">units per month</p></div>
+        <div class="metric"><span class="k">Training records</span><div class="v">45,345</div><p class="n">Indian household electricity dataset</p></div>
+        <div class="metric"><span class="k">Learned inputs</span><div class="v">6</div><p class="n">AC, fan, fridge, TV, monitor, month</p></div>
+      </div>
+
+      <div class="mc-cols">
+        <div class="mc-block">
+          <h3>How it was built</h3>
+          <ol class="steps">
+            <li><span>Loaded <b>45,345 records</b> of household appliance use and monthly consumption.</span></li>
+            <li><span>Chose <b>six inputs</b> (air conditioners, fan hours, fridge hours, TV hours, monitors, month) and <b>monthly units</b> as the target.</span></li>
+            <li><span>Split the data <b>80/20</b> and trained a linear regression on the 80%.</span></li>
+            <li><span>Scored the held-out 20%: <b>R² 0.54, MAE 71 units</b>. Five-fold cross-validation gave the same picture.</span></li>
+            <li><span>Refit on all records and exported the <b>coefficients</b> this page uses.</span></li>
+            <li><span>Added <b>BEE-based estimates</b> for things the dataset did not cover, and a <b>physics check</b> for every appliance.</span></li>
+          </ol>
+        </div>
+        <div class="mc-block">
+          <h3>Known limitations</h3>
+          <ul class="limits">
+            <li><svg><use href="#i-warn"/></svg><span><b>Weights don't match device physics.</b> The model implies a fridge draws about 500 W and an air conditioner about 130 W. Real values are closer to 35 W and 1,000 W. Correlated inputs and the way the dataset was produced are the likely causes.</span></li>
+            <li><svg><use href="#i-warn"/></svg><span><b>Month is treated as a number from 1 to 12.</b> That makes December the month with the largest upward adjustment, though Indian demand peaks in April to June. Retraining with one-hot or sine/cosine month encoding would fix it.</span></li>
+            <li><svg><use href="#i-warn"/></svg><span><b>Add-ons are not evaluated.</b> Star ratings, AC and computer hours, the washing machine and everything else come from BEE data and assumptions. R² and MAE describe only the learned core.</span></li>
+            <li><svg><use href="#i-warn"/></svg><span><b>Inputs far from the training data are extrapolation.</b> WattWise marks any appliance that falls outside the range the model saw.</span></li>
+            <li><svg><use href="#i-warn"/></svg><span><b>Rows may be household-months.</b> If a household appears once per month, the records are not 45,345 separate homes.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tbl">
+          <caption>Learned coefficients, and what they imply</caption>
+          <thead><tr><th scope="col">Input</th><th scope="col">Coefficient</th><th scope="col">Per</th><th scope="col">Implied draw</th><th scope="col">Typical device</th><th scope="col">Gap</th></tr></thead>
+          <tbody id="coef-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tbl">
+          <caption>Assumptions outside the learned model</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+          <tbody id="assume-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>WattWise · Grade 12 capstone project · SDG 7, Affordable and Clean Energy</span>
+    <span>Estimates only. Your bill depends on your utility's tariff, fixed charges and taxes.</span>
+  </div>
+</footer>
+
+<div class="dock away" id="dock" aria-hidden="true">
+  <div class="wrap">
+    <div>
+      <div class="dock-num"><span id="dock-num">0</span><small>units</small></div>
+      <div class="dock-bill" id="dock-bill"></div>
+    </div>
+    <a class="btn ghost" href="#meter" tabindex="-1">Details</a>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button type="button" id="toast-undo">Undo</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
