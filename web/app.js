@@ -11,7 +11,7 @@ const MODEL = {
 const MODEL_STATS = { r2: 0.54, mae: 71, records: 45345, datasetAvg: 515 };
 
 // rough min/max from df.describe(), just for the "outside training range" warning
-const TRAIN_RANGE = { ac:[0,3], fan:[13,23], fridge:[17,23], tv:[3,22], comp:[1,12] };
+const TRAIN_RANGE = { ac:[0,3], fan:[5,23], fridge:[17,23], tv:[3,22], comp:[1,12] };
 
 // dataset has AC and monitors as counts not hours, so i assumed 8h and 6h a day
 const BASE_HOURS = { ac: 8, comp: 6 };
@@ -555,7 +555,7 @@ function renderModelCard(){
     ['Grid emissions', '0.710 kg CO₂ per unit', 'Central Electricity Authority, CO₂ Baseline Database v21.0, FY 2024-25 weighted average.'],
     ['Rooftop solar', '4 units per kW per day; 10 m² per kW', 'Common planning figures for Indian rooftops. Output varies by location and season.'],
     ['Usage bands', 'Low under 430, high from 650 units', 'Set around the dataset average of 515 units per month.'],
-    ['Training ranges', 'AC 0–3, fan-hours 13–23, fridge-hours 17–23, TV-hours 3–22, monitors 1–12', 'Approximate. Used only to flag extrapolation.']
+    ['Training ranges', 'AC 0–3, fan-hours 5–23, fridge-hours 17–23, TV-hours 3–22, monitors 1–12', 'Approximate. Used only to flag extrapolation.']
   ];
   $('assume-body').innerHTML = A.map(a=>`<tr><td class="k">${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td></tr>`).join('');
 }
